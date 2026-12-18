@@ -1,87 +1,86 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10243a"><title>个人股票研究助手</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<title>个人股票研究助手</title>
 <style>
-:root{--bg:#f3f6fa;--card:#fff;--ink:#182536;--muted:#68788b;--blue:#1769aa;--line:#e5ebf1;--red:#c83b45;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
-header{background:#10243a;color:#fff;padding:22px 18px 18px}header h1{font-size:21px;margin:0 0 7px}header p{margin:0;color:#c7d4e1;font-size:12px}
-main{max-width:760px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}.tab{border:0;background:#e5edf5;color:#345;padding:10px 13px;border-radius:20px;white-space:nowrap;font-size:13px}.tab.active{background:#1769aa;color:white}
-.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #10243a08}
-h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.6}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#f5f8fb;padding:12px;border-radius:10px}.metric b{display:block;font-size:20px;margin-top:4px}
-label{display:block;font-size:12px;color:#526274;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d8e1ea;border-radius:9px;padding:11px;font:inherit;background:white;color:var(--ink)}textarea{min-height:84px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:11px 14px;font-size:14px;margin-top:10px}.btn.secondary{background:#e8eef5;color:#234}.btn.danger{background:#fff0f0;color:#b52e38}.btn.small{padding:7px 10px;font-size:12px;margin:0}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
-.item{border-top:1px solid var(--line);padding:11px 0}.item:first-of-type{border-top:0}.item p{margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:11px}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr 1fr}main{padding:11px}}
-</style></head>
+:root{--navy:#10243a;--blue:#2563eb;--bg:#f3f6fa;--card:#fff;--text:#182433;--muted:#718096;--line:#e5eaf0;--green:#15966a;--red:#d94b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:22px 18px 18px}header h1{font-size:21px;margin:0 0 6px}header p{margin:0;color:#c5d1df;font-size:13px}
+nav{display:flex;overflow:auto;gap:8px;padding:10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:0;background:#eef2f7;color:#344256;padding:10px 13px;border-radius:9px;font-size:13px}
+nav button.active{background:var(--blue);color:white}
+main{max-width:900px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+h2{font-size:19px;margin:4px 0 14px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0}
+.metric{font-size:23px;font-weight:700;margin-top:7px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+label{display:block;font-size:13px;color:#526174;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #d7dee8;border-radius:9px;background:white;font:inherit;color:var(--text)}textarea{min-height:90px;resize:vertical}
+button.primary,.action{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 14px;font:inherit;margin-top:10px}
+button.secondary{background:#edf2f7;color:#344256;border:0;border-radius:9px;padding:9px 12px}
+button.danger{background:#fff0f0;color:var(--red);border:0;border-radius:8px;padding:8px 10px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto}.tag{display:inline-block;background:#eef4ff;color:#315fbb;border-radius:20px;padding:4px 8px;font-size:12px}
+.item{border-bottom:1px solid var(--line);padding:12px 0}.item:last-child{border:0}
+footer{text-align:center;color:#98a2b3;font-size:12px;padding:24px}
+@media(max-width:480px){main{padding:12px}header{padding:18px 15px}.metric{font-size:21px}}
+</style>
+</head>
 <body>
-<header><h1>个人股票研究助手</h1><p>个人记录工具 · 行情与公告请以交易所及上市公司披露为准</p></header>
-<main>
-<nav class="tabs">
-<button class="tab active" data-tab="home">总览</button><button class="tab" data-tab="hold">持仓管理</button><button class="tab" data-tab="watch">自选股票</button><button class="tab" data-tab="track">消息跟踪</button><button class="tab" data-tab="notes">研究笔记</button><button class="tab" data-tab="backup">备份导出</button>
+<header><h1>个人股票研究助手</h1><p>记录持仓、跟踪公告、整理研究思路｜数据保存在当前浏览器</p></header>
+<nav id="tabs">
+<button class="active" data-page="home">总览</button><button data-page="holdings">持仓管理</button><button data-page="watch">自选股票</button><button data-page="news">消息跟踪</button><button data-page="notes">研究笔记</button><button data-page="backup">备份导出</button>
 </nav>
-<section id="home" class="panel active">
-<div class="card"><h2>研究概况</h2><div class="grid"><div class="metric"><span class="muted">自选股票</span><b id="watchCount">0</b></div><div class="metric"><span class="muted">持仓记录</span><b id="holdCount">0</b></div><div class="metric"><span class="muted">跟踪消息</span><b id="trackCount">0</b></div><div class="metric"><span class="muted">研究笔记</span><b id="noteCount">0</b></div></div></div>
-<div class="card"><h2>使用提醒</h2><p class="muted">本工具第一版不连接实时行情或公告接口，不会自动判断买卖点。请手动录入核实后的价格、公告和进展。持仓、笔记及跟踪信息保存在当前浏览器本机，不会写入公开代码仓库。</p></div>
-<div class="card"><h2>重点关注</h2><div id="homeStocks"></div></div>
-</section>
-<section id="hold" class="panel">
-<div class="card"><h2>添加 / 更新持仓</h2><div class="row"><div><label>股票名称</label><input id="hName" placeholder="如 ST华谊"></div><div><label>股票代码</label><input id="hCode" placeholder="如 300027"></div></div>
-<div class="row"><div><label>持仓数量（股）</label><input id="hQty" type="number" min="0" placeholder="请输入数量"></div><div><label>成本价（元）</label><input id="hCost" type="number" min="0" step="0.001" placeholder="如 1.50"></div></div>
-<label>当前价格（元，可选，手动核实）</label><input id="hPrice" type="number" min="0" step="0.001" placeholder="不填则暂不计算盈亏">
-<button class="btn" id="addHold">保存持仓</button><p class="hint">你此前提到 ST华谊成本约 1.50 元；数量尚未提供，因此请自行录入，避免误记。</p></div>
-<div class="card"><h2>我的持仓</h2><div id="holdList"></div></div>
-</section>
-<section id="watch" class="panel">
-<div class="card"><h2>添加自选股票</h2><div class="row"><div><label>股票名称</label><input id="wName" placeholder="股票名称"></div><div><label>股票代码</label><input id="wCode" placeholder="六位代码"></div></div><label>关注理由 / 研究方向</label><input id="wReason" placeholder="如重整进展、经营改善、风险观察"><button class="btn" id="addWatch">加入自选</button></div>
-<div class="card"><h2>自选列表</h2><div id="watchList"></div></div>
-</section>
-<section id="track" class="panel">
-<div class="card"><h2>新增消息 / 公告记录</h2><div class="row"><div><label>关联股票</label><select id="tStock"></select></div><div><label>日期</label><input id="tDate" type="date"></div></div><label>消息类型</label><select id="tType"><option>公司公告</option><option>法院 / 重整进展</option><option>投资人报名 / 遴选</option><option>债务 / 资产处置</option><option>经营 / 财务</option><option>市场新闻</option><option>个人观察</option></select>
-<label>标题</label><input id="tTitle" placeholder="填写公告或消息标题"><label>内容摘要与影响判断</label><textarea id="tBody" placeholder="记录事实、来源、个人判断；请区分已确认信息与推测"></textarea><label>来源链接（可选）</label><input id="tSource" placeholder="粘贴公告或新闻网址"><button class="btn" id="addTrack">保存跟踪</button></div>
-<div class="card"><h2>跟踪记录</h2><div id="trackList"></div></div>
-</section>
-<section id="notes" class="panel">
-<div class="card"><h2>研究笔记</h2><div class="row"><div><label>关联股票</label><select id="nStock"></select></div><div><label>日期</label><input id="nDate" type="date"></div></div><label>笔记标题</label><input id="nTitle" placeholder="如重整方案推演"><label>研究内容</label><textarea id="nBody" placeholder="记录逻辑、关键假设、风险、待验证事项"></textarea><button class="btn" id="addNote">保存笔记</button></div>
-<div class="card"><h2>历史笔记</h2><div id="noteList"></div></div>
-</section>
-<section id="backup" class="panel">
-<div class="card"><h2>数据备份</h2><p class="muted">数据保存在当前 iPhone 浏览器本地。清理 Safari 网站数据、更换设备或浏览器可能导致数据丢失。建议定期导出 JSON 并妥善保存。</p><div class="actions"><button class="btn" id="exportJson">导出完整备份（JSON）</button><button class="btn secondary" id="exportCsv">导出持仓表（CSV）</button></div></div>
-<div class="card"><h2>恢复备份</h2><label>选择之前导出的 JSON 文件</label><input type="file" id="importFile" accept=".json,application/json"><button class="btn secondary" id="importJson">导入并恢复</button><p class="hint">导入会覆盖当前本地数据，建议先导出一份现有备份。</p></div>
-<div class="card"><h2>隐私与数据</h2><p class="muted">不要把真实持仓、交易账户、密码等敏感信息写入公开仓库。此页面的业务数据只存于本机浏览器 localStorage；导出的备份文件由你自行保管。</p></div>
-</section>
-</main><footer>个人研究记录工具 · 不构成投资建议 · 请独立核实信息</footer>
+<main>
+<section id="home" class="page active"><h2>账户总览</h2><div class="grid">
+<div class="card"><div class="muted">持仓市值</div><div class="metric" id="totalValue">¥0.00</div></div>
+<div class="card"><div class="muted">持仓成本</div><div class="metric" id="totalCost">¥0.00</div></div>
+<div class="card"><div class="muted">浮动盈亏</div><div class="metric" id="totalProfit">¥0.00</div></div>
+</div><div class="card"><h3>自选股票</h3><div id="homeWatch"></div></div><div class="card"><h3>使用说明</h3><p class="muted">第一版不接入实时行情。请手动填写最新价格；没有填写价格时，盈亏不会被估算。所有持仓和笔记仅保存在此浏览器，不会上传到公开仓库。</p></div></section>
+<section id="holdings" class="page"><h2>持仓管理</h2><div class="card"><h3>录入 / 更新持仓</h3><div class="formgrid"><div><label>股票代码</label><input id="hCode" placeholder="如 300027"></div><div><label>股票名称</label><input id="hName" placeholder="如 ST华谊"></div><div><label>持仓数量（股）</label><input id="hQty" type="number" min="0" placeholder="0"></div><div><label>持仓成本（元）</label><input id="hCost" type="number" min="0" step="0.001" placeholder="0.00"></div><div><label>当前价格（元，可空）</label><input id="hPrice" type="number" min="0" step="0.001" placeholder="未填写"></div></div><button class="primary" onclick="saveHolding()">保存持仓</button></div><div class="card"><h3>我的持仓</h3><div id="holdingsList"></div></div></section>
+<section id="watch" class="page"><h2>自选股票</h2><div class="card"><div class="formgrid"><div><label>股票代码</label><input id="wCode" placeholder="股票代码"></div><div><label>股票名称</label><input id="wName" placeholder="股票名称"></div></div><button class="primary" onclick="addWatch()">添加自选</button></div><div class="card" id="watchList"></div></section>
+<section id="news" class="page"><h2>公告 / 消息跟踪</h2><div class="card"><label>关联股票</label><select id="nStock"></select><label>日期</label><input id="nDate" type="date"><label>消息标题</label><input id="nTitle" placeholder="公告或新闻标题"><label>来源 / 链接（可选）</label><input id="nSource" placeholder="来源名称或网址"><label>内容摘要与影响判断</label><textarea id="nBody" placeholder="记录核心事实、可能影响、待核实事项"></textarea><button class="primary" onclick="addNews()">保存跟踪</button></div><div class="card" id="newsList"></div></section>
+<section id="notes" class="page"><h2>研究笔记</h2><div class="card"><label>关联股票</label><select id="noteStock"></select><label>笔记标题</label><input id="noteTitle" placeholder="例如：重整进展观察"><label>研究内容</label><textarea id="noteBody" placeholder="记录逻辑、数据、风险和后续验证点"></textarea><button class="primary" onclick="addNote()">保存笔记</button></div><div class="card" id="notesList"></div></section>
+<section id="backup" class="page"><h2>备份与导出</h2><div class="card"><p>建议定期导出 JSON 备份。更换手机或浏览器前，请先备份。数据保存在本机浏览器，清除浏览器数据可能导致记录丢失。</p><button class="primary" onclick="exportJSON()">下载 JSON 备份</button> <button class="secondary" onclick="exportCSV()">导出持仓 CSV</button><label>从 JSON 恢复</label><input id="importFile" type="file" accept=".json,application/json"><button class="primary" onclick="importJSON()">导入备份</button></div><div class="card"><p class="muted">注意：不要把包含真实持仓信息的备份文件上传到公开 GitHub 仓库。</p></div></section>
+</main><footer>个人研究记录工具 · 不构成投资建议 · 行情需自行核实</footer>
 <script>
-const KEY='stockResearchAssistant_v1';
-const seed={watch:[{id:1,name:'ST华谊',code:'300027',reason:'已持有；关注经营及风险变化'},{id:2,name:'航天宏图',code:'688066',reason:'关注预重整、重整及投资人进展'},{id:3,name:'天邦食品',code:'002124',reason:'关注重整及经营进展'}],hold:[],track:[],notes:[]};
-let data;try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){data=JSON.parse(JSON.stringify(seed))}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+const KEY='personal_stock_research_v1';
+const seed=[{code:'300027',name:'ST华谊'},{code:'688066',name:'航天宏图'},{code:'002124',name:'天邦食品'}];
+let data={watch:seed,holdings:[],news:[],notes:[]};
+try{const saved=localStorage.getItem(KEY);if(saved){const parsed=JSON.parse(saved);data={...data,...parsed}}}catch(e){}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function money(n){return '¥'+Number(n||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function id(){return Date.now()+Math.floor(Math.random()*1000)}
-function stockOptions(){return data.watch.map(x=>'<option value="'+esc(x.code)+'">'+esc(x.name)+'（'+esc(x.code)+'）</option>').join('')||'<option value="">暂无自选</option>'}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active')}));
 function render(){
- document.getElementById('watchCount').textContent=data.watch.length;document.getElementById('holdCount').textContent=data.hold.length;document.getElementById('trackCount').textContent=data.track.length;document.getElementById('noteCount').textContent=data.notes.length;
- document.getElementById('homeStocks').innerHTML=data.watch.map(x=>'<div class="item"><b>'+esc(x.name)+'</b> <span class="muted">'+esc(x.code)+'</span><p class="muted">'+esc(x.reason)+'</p></div>').join('')||'<div class="empty">还没有自选股票</div>';
- document.getElementById('holdList').innerHTML=data.hold.map(x=>{let pnl=x.price!==''&&x.price!=null?(Number(x.price)-Number(x.cost))*Number(x.qty):null;return '<div class="item"><b>'+esc(x.name)+'（'+esc(x.code)+'）</b><p class="muted">数量 '+esc(x.qty)+' 股 · 成本 '+esc(x.cost)+' 元 · 当前价 '+(x.price!==''&&x.price!=null?esc(x.price)+' 元':'未填写')+'</p>'+(pnl===null?'':'<p>浮动盈亏：<b style="color:'+(pnl>=0?'var(--red)':'var(--green)')+'">'+(pnl>=0?'+':'')+pnl.toFixed(2)+' 元</b></p>')+'<button class="btn small danger" onclick="delItem(\'hold\','+x.id+')">删除</button></div>'}).join('')||'<div class="empty">暂无持仓，请录入数量和成本</div>';
- document.getElementById('watchList').innerHTML=data.watch.map(x=>'<div class="item"><b>'+esc(x.name)+'（'+esc(x.code)+'）</b><p class="muted">'+esc(x.reason)+'</p><button class="btn small danger" onclick="delItem(\'watch\','+x.id+')">删除</button></div>').join('')||'<div class="empty">暂无自选股票</div>';
- ['tStock','nStock'].forEach(k=>{let el=document.getElementById(k),v=el.value;el.innerHTML=stockOptions();if([...el.options].some(o=>o.value===v))el.value=v});
- document.getElementById('trackList').innerHTML=[...data.track].reverse().map(x=>'<div class="item"><b>'+esc(x.title||'未命名记录')+'</b><p class="muted">'+esc(x.date)+' · '+esc(x.stock)+' · '+esc(x.type)+'</p><p>'+esc(x.body)+'</p>'+(x.source?'<p><a href="'+esc(x.source)+'" target="_blank" rel="noopener">查看来源</a></p>':'')+'<button class="btn small danger" onclick="delItem(\'track\','+x.id+')">删除</button></div>').join('')||'<div class="empty">暂无跟踪记录</div>';
- document.getElementById('noteList').innerHTML=[...data.notes].reverse().map(x=>'<div class="item"><b>'+esc(x.title||'未命名笔记')+'</b><p class="muted">'+esc(x.date)+' · '+esc(x.stock)+'</p><p>'+esc(x.body)+'</p><button class="btn small danger" onclick="delItem(\'notes\','+x.id+')">删除</button></div>').join('')||'<div class="empty">暂无研究笔记</div>';
+ const valid=data.holdings.filter(x=>x.price!==null&&x.price!==''&&Number(x.price)>0);
+ const cost=data.holdings.reduce((s,x)=>s+Number(x.qty)*Number(x.cost),0);
+ const value=valid.reduce((s,x)=>s+Number(x.qty)*Number(x.price),0);
+ const profit=valid.reduce((s,x)=>s+Number(x.qty)*(Number(x.price)-Number(x.cost)),0);
+ document.getElementById('totalValue').textContent=money(value);document.getElementById('totalCost').textContent=money(cost);document.getElementById('totalProfit').textContent=money(profit);
+ document.getElementById('totalProfit').style.color=profit>=0?'var(--green)':'var(--red)';
+ document.getElementById('homeWatch').innerHTML=data.watch.map(x=>'<div class="item row"><span><b>'+esc(x.name)+'</b> <span class="muted">'+esc(x.code)+'</span></span><span class="tag">自选</span></div>').join('')||'<p class="muted">暂无自选股票</p>';
+ document.getElementById('holdingsList').innerHTML=data.holdings.length?'<div class="tablewrap"><table><tr><th>股票</th><th>数量</th><th>成本</th><th>现价</th><th>浮动盈亏</th><th></th></tr>'+data.holdings.map((x,i)=>{let p=x.price!==null&&x.price!==''?Number(x.qty)*(Number(x.price)-Number(x.cost)):null;return '<tr><td>'+esc(x.name)+'<br><span class="muted">'+esc(x.code)+'</span></td><td>'+Number(x.qty)+'</td><td>'+money(x.cost)+'</td><td>'+(x.price?money(x.price):'未填写')+'</td><td>'+(p===null?'—':money(p))+'</td><td><button class="danger" onclick="removeHolding('+i+')">删除</button></td></tr>'}).join('')+'</table></div>':'<p class="muted">还没有持仓记录。可在上方录入。</p>';
+ document.getElementById('watchList').innerHTML=data.watch.map((x,i)=>'<div class="item row"><span><b>'+esc(x.name)+'</b><br><span class="muted">'+esc(x.code)+'</span></span><button class="danger" onclick="removeWatch('+i+')">删除</button></div>').join('')||'<p class="muted">暂无自选股票</p>';
+ ['nStock','noteStock'].forEach(id=>{let el=document.getElementById(id),old=el.value;el.innerHTML=data.watch.map(x=>'<option value="'+esc(x.code)+'">'+esc(x.name)+'（'+esc(x.code)+'）</option>').join('');if(old)el.value=old});
+ document.getElementById('newsList').innerHTML=data.news.slice().reverse().map((x,i)=>'<div class="item"><div class="row"><b>'+esc(x.title)+'</b><span class="muted">'+esc(x.date)+'</span></div><p class="muted">'+esc(x.stock)+' · '+esc(x.source)+'</p><div>'+esc(x.body).replace(/\n/g,'<br>')+'</div><button class="danger" onclick="removeItem(\'news\','+(data.news.length-1-i)+')">删除</button></div>').join('')||'<p class="muted">暂无消息记录</p>';
+ document.getElementById('notesList').innerHTML=data.notes.slice().reverse().map((x,i)=>'<div class="item"><div class="row"><b>'+esc(x.title)+'</b><span class="muted">'+esc(x.date)+'</span></div><p class="muted">'+esc(x.stock)+'</p><div>'+esc(x.body).replace(/\n/g,'<br>')+'</div><button class="danger" onclick="removeItem(\'notes\','+(data.notes.length-1-i)+')">删除</button></div>').join('')||'<p class="muted">暂无研究笔记</p>';
 }
-function delItem(k,i){if(confirm('确定删除这条记录吗？')){data[k]=data[k].filter(x=>x.id!==i);save()}}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
-document.getElementById('addHold').onclick=()=>{let name=hName.value.trim(),code=hCode.value.trim(),qty=hQty.value,cost=hCost.value,price=hPrice.value;if(!name||!code||qty===''||cost===''){alert('请填写名称、代码、数量和成本价');return}data.hold.push({id:id(),name,code,qty:Number(qty),cost:Number(cost),price:price===''?'':Number(price)});save();['hName','hCode','hQty','hCost','hPrice'].forEach(k=>document.getElementById(k).value='')};
-document.getElementById('addWatch').onclick=()=>{let name=wName.value.trim(),code=wCode.value.trim();if(!name||!code){alert('请填写股票名称和代码');return}data.watch.push({id:id(),name,code,reason:wReason.value.trim()});save();['wName','wCode','wReason'].forEach(k=>document.getElementById(k).value='')};
-document.getElementById('addTrack').onclick=()=>{if(!tTitle.value.trim()){alert('请填写标题');return}let s=data.watch.find(x=>x.code===tStock.value);data.track.push({id:id(),stock:s?s.name+' '+s.code:'未关联',date:tDate.value,type:tType.value,title:tTitle.value.trim(),body:tBody.value.trim(),source:tSource.value.trim()});save();['tTitle','tBody','tSource'].forEach(k=>document.getElementById(k).value='')};
-document.getElementById('addNote').onclick=()=>{if(!nTitle.value.trim()||!nBody.value.trim()){alert('请填写笔记标题和内容');return}let s=data.watch.find(x=>x.code===nStock.value);data.notes.push({id:id(),stock:s?s.name+' '+s.code:'未关联',date:nDate.value,title:nTitle.value.trim(),body:nBody.value.trim()});save();['nTitle','nBody'].forEach(k=>document.getElementById(k).value='')};
-function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-document.getElementById('exportJson').onclick=()=>download('股票研究助手备份_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json');
-document.getElementById('exportCsv').onclick=()=>{let rows=[['名称','代码','数量','成本价','当前价','浮动盈亏']];data.hold.forEach(x=>rows.push([x.name,x.code,x.qty,x.cost,x.price,x.price===''?'':((x.price-x.cost)*x.qty).toFixed(2)]));download('持仓记录.csv','\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
-document.getElementById('importJson').onclick=()=>{let f=importFile.files[0];if(!f){alert('请先选择备份文件');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.watch||!x.hold||!x.track||!x.notes)throw Error();if(confirm('导入将覆盖当前数据，确认继续？')){data=x;save();alert('恢复成功')}}catch(e){alert('文件格式不正确，无法恢复')}};r.readAsText(f)};
-let today=new Date().toISOString().slice(0,10);['tDate','nDate'].forEach(k=>document.getElementById(k).value=today);render();
-</script></body></html>
+function saveHolding(){let code=hCode.value.trim(),name=hName.value.trim(),qty=Number(hQty.value),cost=Number(hCost.value),price=hPrice.value.trim();if(!code||!name||!hQty.value||!hCost.value||qty<0||cost<0){alert('请填写股票代码、名称、数量和成本');return}let old=data.holdings.findIndex(x=>x.code===code);let item={code,name,qty,cost,price:price===''?null:Number(price)};if(old>=0)data.holdings[old]=item;else data.holdings.push(item);persist();hCode.value=hName.value=hQty.value=hCost.value=hPrice.value='';alert('持仓已保存')}
+function removeHolding(i){if(confirm('确定删除这条持仓吗？')){data.holdings.splice(i,1);persist()}}
+function addWatch(){let code=wCode.value.trim(),name=wName.value.trim();if(!code||!name){alert('请填写代码和名称');return}if(data.watch.some(x=>x.code===code)){alert('这只股票已在自选列表中');return}data.watch.push({code,name});persist();wCode.value=wName.value=''}
+function removeWatch(i){if(confirm('确定从自选中删除？')){data.watch.splice(i,1);persist()}}
+function addNews(){let title=nTitle.value.trim();if(!title){alert('请填写消息标题');return}data.news.push({stock:nStock.options[nStock.selectedIndex]?.text||'未分类',date:nDate.value||new Date().toISOString().slice(0,10),title,source:nSource.value,body:nBody.value});persist();nTitle.value=nSource.value=nBody.value='';alert('消息已保存')}
+function addNote(){let title=noteTitle.value.trim();if(!title){alert('请填写笔记标题');return}data.notes.push({stock:noteStock.options[noteStock.selectedIndex]?.text||'未分类',date:new Date().toISOString().slice(0,10),title,body:noteBody.value});persist();noteTitle.value=noteBody.value='';alert('笔记已保存')}
+function removeItem(type,i){if(confirm('确定删除这条记录吗？')){data[type].splice(i,1);persist()}}
+function download(name,blob){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exportJSON(){download('股票研究助手备份.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))}
+function exportCSV(){let rows=[['代码','名称','数量','成本','现价','浮动盈亏'],...data.holdings.map(x=>[x.code,x.name,x.qty,x.cost,x.price??'',x.price?Number(x.qty)*(Number(x.price)-Number(x.cost)):''])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');download('持仓记录.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}))}
+function importJSON(){let f=importFile.files[0];if(!f){alert('请先选择 JSON 备份文件');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||!Array.isArray(x.watch)||!Array.isArray(x.holdings))throw Error();if(confirm('导入会覆盖当前浏览器中的记录，确定继续吗？')){data={watch:x.watch,holdings:x.holdings,news:x.news||[],notes:x.notes||[]};persist();alert('恢复成功')}}catch(e){alert('文件格式不正确，无法导入')}};r.readAsText(f)}
+render();nDate.value=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
